@@ -1,10 +1,51 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Website Belajar Saya</title>
+    <title>Tracking Material Drilling</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; }
+        form { max-width: 400px; display: flex; flex-direction: column; gap: 10px; }
+        input, button { padding: 10px; }
+        button { background-color: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
 </head>
 <body>
-    <h1>Halo Dunia! 🌍</h1>
-    <p>Ini adalah website pertama saya yang dibuat dengan GitHub Pages.</p>
+    <h1>Request Material Drilling 🏗️</h1>
+    
+    <https://script.google.com/macros/s/AKfycbyGrpq_YvcgePLdDMtTeYuuOVZawkoZ4XCLGTX_3Bf0-VV6SOiGbQ-DFhdpNC-0-OQu/exec>
+    <form id="materialForm" action="PASTE_URL_KAMU_DISINI" method="POST">
+        <label>Nama Material:</label>
+        <input type="text" name="namaMaterial" required>
+        
+        <label>Jumlah:</label>
+        <input type="number" name="jumlah" required>
+        
+        <label>Tanggal Diperlukan:</label>
+        <input type="date" name="tanggal" required>
+        
+        <button type="submit">Kirim Request</button>
+    </form>
+
+    <div id="message" style="margin-top: 20px; color: green;"></div>
+
+    <script>
+        const form = document.getElementById('materialForm');
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            document.getElementById('message').innerText = "Sedang mengirim...";
+            
+            const formData = new FormData(form);
+            const url = form.action;
+            
+            try {
+                // Mengirim data ke Google Sheets
+                await fetch(url, { method: 'POST', body: formData, mode: 'no-cors'});
+                document.getElementById('message').innerText = "✅ Request berhasil dikirim ke spreadsheet!";
+                form.reset();
+            } catch (e) {
+                document.getElementById('message').innerText = "❌ Terjadi kesalahan.";
+            }
+        };
+    </script>
 </body>
 </html>
